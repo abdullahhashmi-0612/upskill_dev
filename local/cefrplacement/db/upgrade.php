@@ -287,11 +287,6 @@ function local_cefrplacement_create_assessment_from_identifier(int $id): bool {
     ];
     $DB->insert_record('local_cefrplacement_asmt', $record);
 
-    if ($oldversion < 2026060300) {
-        local_cefrplacement_create_attempt_result_table($dbman);
-
-        upgrade_plugin_savepoint(true, 2026060300, 'local', 'cefrplacement');
-    }
 
     return true;
 }
