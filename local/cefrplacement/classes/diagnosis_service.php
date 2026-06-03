@@ -165,7 +165,9 @@ class diagnosis_service {
                        eval.errormessage
                   FROM {quiz_attempts} qa
                   JOIN {question_attempts} qatt ON qatt.questionusageid = qa.uniqueid
-                  JOIN {local_cefrplacement_qmap} map ON map.assessmentid = :assessmentid AND map.slot = qatt.slot
+                  JOIN {local_cefrplacement_qmap} map ON map.assessmentid = :assessmentid
+                   AND map.slot = qatt.slot
+                   AND map.enabled = 1
              LEFT JOIN {question_attempt_steps} latest
                     ON latest.questionattemptid = qatt.id
                    AND latest.sequencenumber = (

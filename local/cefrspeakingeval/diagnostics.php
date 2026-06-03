@@ -10,6 +10,18 @@ require_capability('local/cefrspeakingeval:manage', $context);
 $assessmentid = optional_param('assessmentid', 0, PARAM_INT);
 $action = optional_param('action', '', PARAM_ALPHA);
 $attemptid = optional_param('attemptid', 0, PARAM_INT);
+$attemptsearch = trim(optional_param('attemptq', '', PARAM_TEXT));
+$attemptstatus = optional_param('attemptstatus', '', PARAM_ALPHANUMEXT);
+$attemptsort = optional_param('attemptsort', 'attemptid', PARAM_ALPHANUMEXT);
+$attemptdir = strtolower(optional_param('attemptdir', 'desc', PARAM_ALPHA)) === 'asc' ? 'asc' : 'desc';
+$attemptpage = max(0, optional_param('attemptpage', 0, PARAM_INT));
+$attemptperpage = min(100, max(10, optional_param('attemptperpage', 20, PARAM_INT)));
+$recordsearch = trim(optional_param('recordq', '', PARAM_TEXT));
+$recordstatus = optional_param('recordstatus', '', PARAM_ALPHANUMEXT);
+$recordsort = optional_param('recordsort', 'timemodified', PARAM_ALPHANUMEXT);
+$recorddir = strtolower(optional_param('recorddir', 'desc', PARAM_ALPHA)) === 'asc' ? 'asc' : 'desc';
+$recordpage = max(0, optional_param('recordpage', 0, PARAM_INT));
+$recordperpage = min(100, max(10, optional_param('recordperpage', 20, PARAM_INT)));
 
 $assessments = class_exists('\\local_cefrplacement\\assessment_repository')
     ? \local_cefrplacement\assessment_repository::get_all_assessments()
@@ -26,7 +38,29 @@ if ($assessmentid > 0) {
 }
 
 $assessmentid = $assessment ? (int)$assessment->id : 0;
-$pageurl = new moodle_url('/local/cefrspeakingeval/diagnostics.php', $assessmentid > 0 ? ['assessmentid' => $assessmentid] : []);
+$pageparams = [];
+if ($assessmentid > 0) {
+    $pageparams['assessmentid'] = $assessmentid;
+}
+foreach ([
+    'attemptq' => $attemptsearch,
+    'attemptstatus' => $attemptstatus,
+    'attemptsort' => $attemptsort,
+    'attemptdir' => $attemptdir,
+    'attemptperpage' => $attemptperpage,
+    'attemptpage' => $attemptpage,
+    'recordq' => $recordsearch,
+    'recordstatus' => $recordstatus,
+    'recordsort' => $recordsort,
+    'recorddir' => $recorddir,
+    'recordperpage' => $recordperpage,
+    'recordpage' => $recordpage,
+] as $key => $value) {
+    if ($value !== '' && $value !== 0 && $value !== null) {
+        $pageparams[$key] = $value;
+    }
+}
+$pageurl = new moodle_url('/local/cefrspeakingeval/diagnostics.php', $pageparams);
 $PAGE->set_url($pageurl);
 $PAGE->set_context($context);
 $PAGE->set_title(get_string('diagnostics', 'local_cefrspeakingeval'));
@@ -290,6 +324,14 @@ if (!$assessment || !$quiz) {
     exit;
 }
 
+$hasevaltable = $DB->get_manager()->table_exists(new xmldb_table('local_cefrplacement_eval'));
+$hasmaptable = $DB->get_manager()->table_exists(new xmldb_table('local_cefrplacement_qmap'));
+if (!$hasevaltable || !$hasmaptable) {
+    echo $OUTPUT->notification(get_string('phase2tablesmissing', 'local_cefrspeakingeval'), 'notifyproblem');
+    echo $OUTPUT->footer();
+    exit;
+}
+
 $healthchecks = [];
 $requiredmarkeritems = [];
 $recordrtccount = 0;
@@ -446,11 +488,47 @@ $attempts = $DB->get_records_sql("SELECT qa.id,
   GROUP BY qa.id, qa.userid, qa.attempt, qa.state, qa.preview, qa.sumgrades, qa.timefinish,
            u.firstname, u.lastname, u.email{$resultgroup}
   ORDER BY qa.id DESC", $attemptparams);
+$attempts = array_values($attempts);
+$attempts = local_cefrspeakingeval_filter_attempt_rows($attempts, $attemptsearch, $attemptstatus);
+local_cefrspeakingeval_sort_attempt_rows($attempts, $attemptsort, $attemptdir);
+$totalattempts = count($attempts);
+$pagedattempts = array_slice($attempts, $attemptpage * $attemptperpage, $attemptperpage);
+
 echo $OUTPUT->heading(get_string('attempts', 'local_cefrspeakingeval'), 3);
+echo html_writer::start_tag('form', ['method' => 'get', 'action' => new moodle_url('/local/cefrspeakingeval/diagnostics.php'), 'class' => 'mb-3 border rounded p-3']);
+echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'assessmentid', 'value' => $assessmentid]);
+echo html_writer::start_div('row align-items-end');
+echo html_writer::start_div('col-md-3 mb-2');
+echo html_writer::label(get_string('searchattempts', 'local_cefrspeakingeval'), 'id_attemptq');
+echo html_writer::empty_tag('input', ['type' => 'search', 'name' => 'attemptq', 'id' => 'id_attemptq', 'value' => s($attemptsearch), 'class' => 'form-control']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-2 mb-2');
+echo html_writer::label(get_string('filterattemptstatus', 'local_cefrspeakingeval'), 'id_attemptstatus');
+echo html_writer::select(local_cefrspeakingeval_attempt_status_options(), 'attemptstatus', $attemptstatus, false, ['id' => 'id_attemptstatus', 'class' => 'custom-select']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-2 mb-2');
+echo html_writer::label(get_string('filtersort', 'local_cefrspeakingeval'), 'id_attemptsort');
+echo html_writer::select(local_cefrspeakingeval_attempt_sort_options(), 'attemptsort', $attemptsort, false, ['id' => 'id_attemptsort', 'class' => 'custom-select']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-2 mb-2');
+echo html_writer::label(get_string('sortdirection', 'local_cefrspeakingeval'), 'id_attemptdir');
+echo html_writer::select(['asc' => get_string('ascending', 'local_cefrspeakingeval'), 'desc' => get_string('descending', 'local_cefrspeakingeval')], 'attemptdir', $attemptdir, false, ['id' => 'id_attemptdir', 'class' => 'custom-select']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-2 mb-2');
+echo html_writer::label(get_string('perpage', 'local_cefrspeakingeval'), 'id_attemptperpage');
+echo html_writer::select([10 => '10', 20 => '20', 50 => '50', 100 => '100'], 'attemptperpage', $attemptperpage, false, ['id' => 'id_attemptperpage', 'class' => 'custom-select']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-1 mb-2');
+echo html_writer::tag('button', get_string('applyfilters', 'local_cefrspeakingeval'), ['type' => 'submit', 'class' => 'btn btn-primary']);
+echo html_writer::end_div();
+echo html_writer::end_div();
+echo html_writer::link(new moodle_url('/local/cefrspeakingeval/diagnostics.php', ['assessmentid' => $assessmentid]), get_string('clearfilters', 'local_cefrspeakingeval'), ['class' => 'btn btn-link pl-0']);
+echo html_writer::end_tag('form');
+
 $attempttable = new html_table();
 $attempttable->head = ['Attempt', 'User', 'State', 'Mapped Qs', 'AI Qs', 'Eval records', 'Graded', 'Failed', 'Pending', 'Result status', 'CEFR', 'Previous CEFR', 'Level up', 'Certificate', 'Actions'];
 $attempttable->data = [];
-foreach ($attempts as $attempt) {
+foreach ($pagedattempts as $attempt) {
     $attempturl = new moodle_url('/mod/quiz/review.php', ['attempt' => $attempt->id]);
     $actions = '-';
     if ($attempt->state === 'finished') {
@@ -487,7 +565,12 @@ if (empty($attempttable->data)) {
     $cell->colspan = count($attempttable->head);
     $attempttable->data[] = [$cell];
 }
+echo html_writer::div(get_string('filteredattemptcount', 'local_cefrspeakingeval', (object)['shown' => count($pagedattempts), 'total' => $totalattempts]), 'small text-muted mb-2');
 echo html_writer::div(html_writer::table($attempttable), 'table-responsive');
+$attemptpagingparams = $pageparams;
+unset($attemptpagingparams['attemptpage']);
+$attemptpagingurl = new moodle_url('/local/cefrspeakingeval/diagnostics.php', $attemptpagingparams);
+echo $OUTPUT->paging_bar($totalattempts, $attemptpage, $attemptperpage, $attemptpagingurl, 'attemptpage');
 
 $records = $DB->get_records_sql("SELECT e.*, u.firstname, u.lastname, u.email, q.name AS questionname,
            COALESCE(m.section, e.section) AS mappedsection,
@@ -500,15 +583,55 @@ $records = $DB->get_records_sql("SELECT e.*, u.firstname, u.lastname, u.email, q
        AND m.slot = e.slot
      WHERE e.assessmentid = :assessmentid
   ORDER BY e.timemodified DESC, e.id DESC", ['assessmentid' => $assessmentid]);
+$records = array_values($records);
+$records = local_cefrspeakingeval_filter_evaluation_rows($records, $recordsearch, $recordstatus);
+local_cefrspeakingeval_sort_evaluation_rows($records, $recordsort, $recorddir);
+$totalrecords = count($records);
+$pagedrecords = array_slice($records, $recordpage * $recordperpage, $recordperpage);
 
 echo $OUTPUT->heading(get_string('phase2records', 'local_cefrspeakingeval'), 3);
-if (!$records) {
+echo html_writer::start_tag('form', ['method' => 'get', 'action' => new moodle_url('/local/cefrspeakingeval/diagnostics.php'), 'class' => 'mb-3 border rounded p-3']);
+echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'assessmentid', 'value' => $assessmentid]);
+echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'attemptq', 'value' => s($attemptsearch)]);
+echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'attemptstatus', 'value' => s($attemptstatus)]);
+echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'attemptsort', 'value' => s($attemptsort)]);
+echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'attemptdir', 'value' => s($attemptdir)]);
+echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'attemptperpage', 'value' => $attemptperpage]);
+echo html_writer::start_div('row align-items-end');
+echo html_writer::start_div('col-md-3 mb-2');
+echo html_writer::label(get_string('searchevaluations', 'local_cefrspeakingeval'), 'id_recordq');
+echo html_writer::empty_tag('input', ['type' => 'search', 'name' => 'recordq', 'id' => 'id_recordq', 'value' => s($recordsearch), 'class' => 'form-control']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-2 mb-2');
+echo html_writer::label(get_string('filterrecordstatus', 'local_cefrspeakingeval'), 'id_recordstatus');
+echo html_writer::select(local_cefrspeakingeval_record_status_options(), 'recordstatus', $recordstatus, false, ['id' => 'id_recordstatus', 'class' => 'custom-select']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-2 mb-2');
+echo html_writer::label(get_string('filtersort', 'local_cefrspeakingeval'), 'id_recordsort');
+echo html_writer::select(local_cefrspeakingeval_record_sort_options(), 'recordsort', $recordsort, false, ['id' => 'id_recordsort', 'class' => 'custom-select']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-2 mb-2');
+echo html_writer::label(get_string('sortdirection', 'local_cefrspeakingeval'), 'id_recorddir');
+echo html_writer::select(['asc' => get_string('ascending', 'local_cefrspeakingeval'), 'desc' => get_string('descending', 'local_cefrspeakingeval')], 'recorddir', $recorddir, false, ['id' => 'id_recorddir', 'class' => 'custom-select']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-2 mb-2');
+echo html_writer::label(get_string('perpage', 'local_cefrspeakingeval'), 'id_recordperpage');
+echo html_writer::select([10 => '10', 20 => '20', 50 => '50', 100 => '100'], 'recordperpage', $recordperpage, false, ['id' => 'id_recordperpage', 'class' => 'custom-select']);
+echo html_writer::end_div();
+echo html_writer::start_div('col-md-1 mb-2');
+echo html_writer::tag('button', get_string('applyfilters', 'local_cefrspeakingeval'), ['type' => 'submit', 'class' => 'btn btn-primary']);
+echo html_writer::end_div();
+echo html_writer::end_div();
+echo html_writer::link(new moodle_url('/local/cefrspeakingeval/diagnostics.php', ['assessmentid' => $assessmentid]), get_string('clearfilters', 'local_cefrspeakingeval'), ['class' => 'btn btn-link pl-0']);
+echo html_writer::end_tag('form');
+
+if (!$pagedrecords) {
     echo $OUTPUT->notification(get_string('noevaluationrecords', 'local_cefrspeakingeval'), 'notifymessage');
 } else {
     $recordtable = new html_table();
     $recordtable->head = ['Attempt', 'Slot', 'User', 'Question', 'Section / Skill', 'Status', 'Mark', 'Scores', 'Transcript / Error'];
     $recordtable->data = [];
-    foreach ($records as $record) {
+    foreach ($pagedrecords as $record) {
         $statusclass = $record->status === 'failed' ? 'badge badge-danger' : ($record->status === 'graded' ? 'badge badge-success' : 'badge badge-secondary');
         $recordtable->data[] = [
             (int)$record->attemptid,
@@ -522,8 +645,13 @@ if (!$records) {
             s($detail_text($record)),
         ];
     }
+    echo html_writer::div(get_string('filteredevaluationcount', 'local_cefrspeakingeval', (object)['shown' => count($pagedrecords), 'total' => $totalrecords]), 'small text-muted mb-2');
     echo html_writer::div(html_writer::table($recordtable), 'table-responsive');
 }
+$recordpagingparams = $pageparams;
+unset($recordpagingparams['recordpage']);
+$recordpagingurl = new moodle_url('/local/cefrspeakingeval/diagnostics.php', $recordpagingparams);
+echo $OUTPUT->paging_bar($totalrecords, $recordpage, $recordperpage, $recordpagingurl, 'recordpage');
 
 $tasks = $DB->get_records_sql("SELECT id, classname, nextruntime, faildelay, customdata
       FROM {task_adhoc}
@@ -543,4 +671,229 @@ if (!$tasks) {
     echo html_writer::div(html_writer::table($tasktable), 'table-responsive');
 }
 
+
 echo $OUTPUT->footer();
+
+/**
+ * Attempt status filter options for the diagnostics page.
+ *
+ * @return array
+ */
+function local_cefrspeakingeval_attempt_status_options(): array {
+    return [
+        '' => get_string('allstatuses', 'local_cefrspeakingeval'),
+        'finished' => get_string('attemptstate_finished', 'local_cefrspeakingeval'),
+        'inprogress' => get_string('attemptstate_inprogress', 'local_cefrspeakingeval'),
+        'complete' => get_string('resultstatus_complete', 'local_cefrplacement'),
+        'partial' => get_string('resultstatus_partial', 'local_cefrplacement'),
+        'failed' => get_string('resultstatus_failed', 'local_cefrplacement'),
+        'pending' => get_string('resultstatus_pending', 'local_cefrplacement'),
+        'levelup' => get_string('levelup_yes', 'local_cefrplacement'),
+        'certificate' => get_string('certificateeligible', 'local_cefrspeakingeval'),
+    ];
+}
+
+/**
+ * Attempt sort options for the diagnostics page.
+ *
+ * @return array
+ */
+function local_cefrspeakingeval_attempt_sort_options(): array {
+    return [
+        'attemptid' => get_string('attemptid', 'local_cefrspeakingeval'),
+        'user' => get_string('user'),
+        'state' => get_string('state', 'local_cefrspeakingeval'),
+        'mappedquestions' => get_string('mappedquestions', 'local_cefrspeakingeval'),
+        'aiquestions' => get_string('aiquestions', 'local_cefrspeakingeval'),
+        'evaluationrecords' => get_string('evaluationrecords', 'local_cefrspeakingeval'),
+        'gradedrecords' => get_string('gradedrecords', 'local_cefrspeakingeval'),
+        'failedrecords' => get_string('failedrecords', 'local_cefrspeakingeval'),
+        'pendingrecords' => get_string('pendingrecords', 'local_cefrspeakingeval'),
+        'resultstatus' => get_string('col_resultstatus', 'local_cefrplacement'),
+        'cefr' => get_string('col_cefr', 'local_cefrplacement'),
+        'levelup' => get_string('col_improvement', 'local_cefrplacement'),
+    ];
+}
+
+/**
+ * Evaluation record status filter options.
+ *
+ * @return array
+ */
+function local_cefrspeakingeval_record_status_options(): array {
+    return [
+        '' => get_string('allstatuses', 'local_cefrspeakingeval'),
+        'pending' => get_string('status_pending', 'local_cefrplacement'),
+        'processing' => get_string('status_processing', 'local_cefrspeakingeval'),
+        'transcribed' => get_string('status_transcribed', 'local_cefrspeakingeval'),
+        'evaluated' => get_string('status_evaluated', 'local_cefrspeakingeval'),
+        'graded' => get_string('status_graded', 'local_cefrspeakingeval'),
+        'failed' => get_string('status_failed', 'local_cefrplacement'),
+    ];
+}
+
+/**
+ * Evaluation record sort options.
+ *
+ * @return array
+ */
+function local_cefrspeakingeval_record_sort_options(): array {
+    return [
+        'timemodified' => get_string('lastmodified'),
+        'attemptid' => get_string('attemptid', 'local_cefrspeakingeval'),
+        'slot' => get_string('slot', 'local_cefrspeakingeval'),
+        'user' => get_string('user'),
+        'question' => get_string('question'),
+        'section' => get_string('section', 'local_cefrspeakingeval'),
+        'status' => get_string('status'),
+        'mark' => get_string('mark', 'local_cefrspeakingeval'),
+    ];
+}
+
+/**
+ * Filter attempt rows by learner text and status/result flags.
+ *
+ * @param array $attempts
+ * @param string $search
+ * @param string $status
+ * @return array
+ */
+function local_cefrspeakingeval_filter_attempt_rows(array $attempts, string $search, string $status): array {
+    $search = core_text::strtolower(trim($search));
+    return array_values(array_filter($attempts, static function($attempt) use ($search, $status): bool {
+        if ($search !== '') {
+            $haystack = core_text::strtolower((string)$attempt->id . ' ' . fullname($attempt) . ' ' . $attempt->email);
+            if (strpos($haystack, $search) === false) {
+                return false;
+            }
+        }
+
+        if ($status === '') {
+            return true;
+        }
+        if (in_array($status, ['finished', 'inprogress', 'overdue', 'abandoned'], true)) {
+            return (string)$attempt->state === $status;
+        }
+        if ($status === 'levelup') {
+            return !empty($attempt->levelup);
+        }
+        if ($status === 'certificate') {
+            return !empty($attempt->certificateeligible);
+        }
+        return (string)($attempt->resultstatus ?? '') === $status;
+    }));
+}
+
+/**
+ * Sort attempt rows in memory.
+ *
+ * @param array $attempts
+ * @param string $sort
+ * @param string $dir
+ * @return void
+ */
+function local_cefrspeakingeval_sort_attempt_rows(array &$attempts, string $sort, string $dir): void {
+    $allowed = array_keys(local_cefrspeakingeval_attempt_sort_options());
+    if (!in_array($sort, $allowed, true)) {
+        $sort = 'attemptid';
+    }
+    usort($attempts, static function($a, $b) use ($sort, $dir): int {
+        switch ($sort) {
+            case 'attemptid':
+                $cmp = (int)$a->id <=> (int)$b->id;
+                break;
+            case 'user':
+                $cmp = strcasecmp(fullname($a), fullname($b));
+                break;
+            case 'levelup':
+                $cmp = (int)$a->levelup <=> (int)$b->levelup;
+                break;
+            default:
+                $avalue = $a->{$sort} ?? '';
+                $bvalue = $b->{$sort} ?? '';
+                $cmp = (is_numeric($avalue) || is_numeric($bvalue))
+                    ? ((float)$avalue <=> (float)$bvalue)
+                    : strcasecmp((string)$avalue, (string)$bvalue);
+        }
+        return $dir === 'asc' ? $cmp : -$cmp;
+    });
+}
+
+/**
+ * Filter evaluation records by text and status.
+ *
+ * @param array $records
+ * @param string $search
+ * @param string $status
+ * @return array
+ */
+function local_cefrspeakingeval_filter_evaluation_rows(array $records, string $search, string $status): array {
+    $search = core_text::strtolower(trim($search));
+    return array_values(array_filter($records, static function($record) use ($search, $status): bool {
+        if ($status !== '' && (string)$record->status !== $status) {
+            return false;
+        }
+        if ($search === '') {
+            return true;
+        }
+        $detail = implode(' ', [
+            (string)$record->attemptid,
+            (string)$record->slot,
+            fullname($record),
+            (string)$record->email,
+            (string)$record->questionname,
+            (string)$record->mappedsection,
+            (string)$record->mappedskilltype,
+            (string)$record->transcript,
+            (string)$record->inputtext,
+            (string)$record->errormessage,
+        ]);
+        return strpos(core_text::strtolower($detail), $search) !== false;
+    }));
+}
+
+/**
+ * Sort evaluation rows in memory.
+ *
+ * @param array $records
+ * @param string $sort
+ * @param string $dir
+ * @return void
+ */
+function local_cefrspeakingeval_sort_evaluation_rows(array &$records, string $sort, string $dir): void {
+    $allowed = array_keys(local_cefrspeakingeval_record_sort_options());
+    if (!in_array($sort, $allowed, true)) {
+        $sort = 'timemodified';
+    }
+    usort($records, static function($a, $b) use ($sort, $dir): int {
+        switch ($sort) {
+            case 'attemptid':
+                $cmp = (int)$a->attemptid <=> (int)$b->attemptid;
+                break;
+            case 'slot':
+                $cmp = (int)$a->slot <=> (int)$b->slot;
+                break;
+            case 'user':
+                $cmp = strcasecmp(fullname($a), fullname($b));
+                break;
+            case 'question':
+                $cmp = strcasecmp((string)$a->questionname, (string)$b->questionname);
+                break;
+            case 'section':
+                $cmp = strcasecmp((string)$a->mappedsection . ' ' . (string)$a->mappedskilltype,
+                    (string)$b->mappedsection . ' ' . (string)$b->mappedskilltype);
+                break;
+            case 'status':
+                $cmp = strcasecmp((string)$a->status, (string)$b->status);
+                break;
+            case 'mark':
+                $cmp = (float)($a->normalizedmark ?? -1) <=> (float)($b->normalizedmark ?? -1);
+                break;
+            case 'timemodified':
+            default:
+                $cmp = (int)$a->timemodified <=> (int)$b->timemodified;
+                break;
+        }
+        return $dir === 'asc' ? $cmp : -$cmp;
+    });
+}

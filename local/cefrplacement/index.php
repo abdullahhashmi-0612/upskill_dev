@@ -268,14 +268,8 @@ function local_cefrplacement_filter_report_rows(array $rows, string $search, str
             }
         }
 
-        if ($statusfilter !== '') {
-            if ($statusfilter === 'notstarted') {
-                if ((string)($row->resultstatus ?? '') !== '') {
-                    return false;
-                }
-            } else if ((string)($row->resultstatus ?? '') !== $statusfilter) {
-                return false;
-            }
+        if ($statusfilter !== '' && local_cefrplacement_row_status_key($row) !== $statusfilter) {
+            return false;
         }
 
         if ($levelupfilter >= 0 && (int)($row->levelup ?? 0) !== $levelupfilter) {
@@ -284,6 +278,34 @@ function local_cefrplacement_filter_report_rows(array $rows, string $search, str
 
         return true;
     }));
+}
+
+/**
+ * Resolve a report row to the canonical status key used by the status filter.
+ *
+ * Rows backed by attempt diagnosis records already have resultstatus. Fallback rows
+ * built from Moodle quiz grades only have the translated display label, so normalize
+ * both sources here.
+ *
+ * @param object $row
+ * @return string
+ */
+function local_cefrplacement_row_status_key(object $row): string {
+    $resultstatus = (string)($row->resultstatus ?? '');
+    if ($resultstatus !== '') {
+        return $resultstatus;
+    }
+
+    $status = (string)($row->status ?? '');
+    $map = [
+        get_string('status_complete', 'local_cefrplacement') => 'complete',
+        get_string('status_partial', 'local_cefrplacement') => 'partial',
+        get_string('status_failed', 'local_cefrplacement') => 'failed',
+        get_string('status_pending', 'local_cefrplacement') => 'pending',
+        get_string('status_notstarted', 'local_cefrplacement') => 'notstarted',
+    ];
+
+    return $map[$status] ?? '';
 }
 
 /**
