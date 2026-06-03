@@ -1,0 +1,22 @@
+ <div class="container-fluid started-course" style="background-color: #ffffff !important; padding: 100px 0;">
+    <div class="cust-container">
+        <div class="row">
+            <div class="col-lg-5 text-center">
+                {{#call_to_action_image}}
+                <img class="thumb mb-4 rounded" src="{{{call_to_action_image}}}" alt="Slider 2 Image"  height="420" />
+                {{/call_to_action_image}}
+                {{^call_to_action_image}}
+                <img class="thumb mb-4 rounded" src="{{{config.wwwroot}}}/theme/innovate/images/Placeholder.png" alt="Slider 2 Image"  height="420"/>
+                {{/call_to_action_image}}
+            </div>
+            <div class="col-lg-1 " style="padding-top: 100px; text-align:center !important;">
+            </div>
+            <div class="col-lg-6 " style="padding-top: 100px; text-align:center !important;">
+                <h1 class="font-weight-bold  display-4" style="color: $primary !important;    text-align: left; font-size:40px">{{{call_to_action_title}}}</h1>
+                <br>
+                <p style="text-align: left;">{{{call_to_action_description}}}</p>
+            </div>
+        
+        </div>
+    </div>
+</div> 

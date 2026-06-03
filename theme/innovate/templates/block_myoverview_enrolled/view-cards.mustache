@@ -1,0 +1,49 @@
+<div class="my_course_content_list row" role="list">
+  {{#courses}}
+    <div class="mc_content_list col-xl-6 col-lg-6 col-md-12 col-sm-12" role="listitem" data-region="course-content" data-course-id="{{{id}}}">
+      <div class="thumb">
+        {{#courseimage}}
+        <img class="img-whp" src="{{{courseimage}}}" alt=""><span class="sr-only">{{#str}}aria:courseimage, core_course{{/str}}</span>
+        {{/courseimage}}
+        <div class="overlay">
+          <ul class="mb0 px-0">
+            <a href="{{viewurl}}">
+              <li class="list-inline-item">
+                <span class="mcc_view" >{{#str}}view, theme_innovate{{/str}}</span>
+              </li>
+            </a>
+          </ul>
+        </div>
+      </div>
+      <br>
+      <div class="details row" style="align-items: center; min-width: 200px;">
+        <div class="mc_content">
+          <div class="elab_mc_content_header">
+            <div class="elab_mc_content_header_details">
+              {{$coursecategory}}
+              <p class="subtitle">{{{coursecategory}}}</p><span class="sr-only">{{#str}}aria:courseimage, core_course{{/str}}</span>{{/coursecategory}}
+              {{#showshortname}}
+                <h5 class="title">{{{shortname}}}<span class="sr-only">{{#str}}aria:courseshortname, core_course{{/str}}</span></h5>
+              {{/showshortname}}
+              <h5 class="title">{{{fullname}}} {{#showshortname}}{{{shortname}}}<span class="sr-only">{{#str}}aria:courseshortname, core_course{{/str}}</span>{{/showshortname}}</h5>
+              <!--div class="elab_mc_content_header_status"><small class="tag">{{#str}}published, theme_innovate{{/str}}</small></div-->
+              {{!> core_course/favouriteicon }}
+              {{#hasprogress}}
+                <div class="elab_mc_progress">
+                  {{> block_myoverview_enrolled/progress-bar}}
+                </div>
+              {{/hasprogress}}
+              <span class="sr-only">
+                {{#str}}aria:coursename, core_course{{/str}}
+              </span>
+            </div>
+            <!--div class="elab_mc_content_header_actions">
+              {{> block_myoverview_enrolled/course-action-menu }}
+            </div-->
+          </div>
+          <!--span class="sr-only" maxlength="100">{{#str}}aria:coursesummary, block_myoverview_enrolled{{/str}}</span>{{{summary}}}-->
+        </div>
+      </div>
+    </div>
+  {{/courses}}
+</div>

@@ -1,0 +1,105 @@
+{{> local_innovatreports/breadcrumb }}
+
+<div class="report-header row m-0">
+    <div class="page-title col-lg-8 col-md-8 col-sm-12 pl-0 text-left">
+        <h2 class="theme-1-color">{{{pageheader}}}</h2>
+        {{#showdaterange}}
+            <label class="selected-period">
+                {{#str}} showingdatafor, local_innovatreports {{/str}}:
+                <span class="theme-1-bg text-white d-inline-block">{{#str}} loading, local_innovatreports {{/str}}</span>
+            </label>
+        {{/showdaterange}}
+    </div>
+    <div class="report-actions col-lg-4 col-md-4 col-sm-12 pr-0 text-right">
+        {{#canedit}}
+            <div class="dropdown d-inline mr-5">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-cog"></i>
+                </button>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                    <a href="#" class="dropdown-item" data-contextid="{{capdata.contextid}}" data-reportname="{{capdata.reportname}}" data-action="editcap">
+                        {{#str}} editcapability, local_innovatreports {{/str}}
+                    </a>
+                </div>
+            </div>
+        {{/canedit}}
+
+        {{#showdatefilter}}
+        <div id="userfilter" class="h-auto mt-2 d-inline-block mr-4">
+            <div class="row">
+                {{{calendar}}}
+                <div class="filter-selector d-table col-12 col-lg-3 col-md-4">
+                    <label>{{#str}} date, local_innovatreports {{/str}}: {{#str}} enrollments, local_innovatreports {{/str}}</label>
+                    <button type="button" class="btn dropdown-toggle innovatreports-calendar" data-toggle="dropdown" id="filter-dropdown" aria-expanded="false">
+                        {{# str }} alltime, local_innovatreports {{/ str }}
+                    </button>
+                    <div class="dropdown-menu dropdown-scrollable" aria-labelledby="filter-dropdown" role="menu">
+                        <div class="dropdown-calendar"></div>
+                        <div class="dropdown-body">
+                            <a class="dropdown-item active" role="menuitem" data-value="all" href="javascript:void(0)">
+                                {{#str}} alltime, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item" role="menuitem" data-value="last7days" href="javascript:void(0)">
+                                {{#str}} enrolled, local_innovatreports {{/str}} {{#str}} last7days, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item" role="menuitem" data-value="weekly" href="javascript:void(0)">
+                                {{#str}} enrolled, local_innovatreports {{/str}} {{#str}} lastweek, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item" role="menuitem" data-value="monthly" href="javascript:void(0)">
+                                {{#str}} enrolled, local_innovatreports {{/str}} {{#str}} lastmonth, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item" role="menuitem" data-value="yearly" href="javascript:void(0)">
+                                {{#str}} enrolled, local_innovatreports {{/str}} {{#str}} lastyear, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item custom" role="menuitem" href="javascript:void(0)" style='direction:ltr;'>
+                                <input class="border-0 p-0 bg-transparent flatpickr" placeholder="{{#str}} customdate, local_innovatreports {{/str}}" 0="data-input" />
+                                
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{/showdatefilter}}
+
+        {{#showcompletiondatefilter}}
+        <div id="userfilter" class="h-auto mt-2 d-inline-block mr-4 w-75">
+            <div class="row">
+                {{{calendar}}}
+                <div class="filter-selector d-table col-12 col-lg-9 col-md-9">
+                    <label>{{#str}} date, local_innovatreports {{/str}}: {{#str}} activitycompletion, local_innovatreports {{/str}}</label>
+                    <button type="button" class="btn dropdown-toggle innovatreports-calendar w-100" data-toggle="dropdown" id="filter-dropdown" aria-expanded="false">
+                        {{# str }} alltime, local_innovatreports {{/ str }}
+                    </button>
+                    <div class="dropdown-menu dropdown-scrollable erp-completion-calendar" aria-labelledby="filter-dropdown" role="menu">
+                        <div class="dropdown-calendar"></div>
+                        <div class="dropdown-body">
+                            <a class="dropdown-item active" role="menuitem" data-value="all" href="javascript:void(0)">
+                                {{#str}} alltime, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item" role="menuitem" data-value="last7days" href="javascript:void(0)">
+                                {{#str}} completed, local_innovatreports {{/str}} {{#str}} last7days, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item" role="menuitem" data-value="weekly" href="javascript:void(0)">
+                                {{#str}} completed, local_innovatreports {{/str}} {{#str}} lastweek, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item" role="menuitem" data-value="monthly" href="javascript:void(0)">
+                                {{#str}} completed, local_innovatreports {{/str}} {{#str}} lastmonth, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item" role="menuitem" data-value="yearly" href="javascript:void(0)">
+                                {{#str}} completed, local_innovatreports {{/str}} {{#str}} lastyear, local_innovatreports {{/str}}
+                            </a>
+                            <a class="dropdown-item custom" role="menuitem" href="javascript:void(0)" style='direction:ltr;'>
+                                <input class="border-0 p-0 bg-transparent flatpickr" placeholder="{{#str}} customdate, local_innovatreports {{/str}}" 0="data-input" />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{/showcompletiondatefilter}}
+
+    </div>
+</div>
+{{{notice}}}
+

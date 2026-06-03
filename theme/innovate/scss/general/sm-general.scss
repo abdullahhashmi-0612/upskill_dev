@@ -1,0 +1,37 @@
+@media (max-width: 575.69px)
+{
+    #page-header{
+        margin-top: 2rem !important;
+    }
+    #page-admin-reportbuilder-index #page-header{
+        margin-top: 2rem !important;
+    }
+    #page-course-switchrole #page-header{
+        margin-top: 2rem !important;
+    }
+    #page-admin-theme-index #page-header{
+        margin-top: 2rem !important;
+    }
+    #page-admin-setting-themesettinginnovate #page-header {
+        margin-top: 3.5rem;
+    }
+}
+@media (max-width: 767.69px)
+{
+    .nav-tabs:not(.more-nav) .nav-link.active:not(:disabled):not(.disabled):active, .nav-tabs:not(.more-nav) .nav-link.active:not(:disabled):not(.disabled).active, .show>.nav-tabs:not(.more-nav) .nav-link.active.dropdown-toggle, .nav-pills .nav-link.active:not(:disabled):not(.disabled):active, .nav-pills .nav-link.active:not(:disabled):not(.disabled).active, .show>.nav-pills .nav-link.active.dropdown-toggle {
+        color: $secondary !important;
+        background-color: #fff !important;
+        border-color: #dee2e6 #dee2e6 #fff;
+    }
+    #page-navbar nav[aria-label="Navigation bar"] ol.breadcrumb {
+        display: none !important;
+    }
+    //secondary nav
+    .secondary-navigation.d-print-none {
+        position: absolute;
+        top: 60px !important;
+        left: 0 !important;
+        background: transparent;
+        z-index: 2!important;
+    }
+}

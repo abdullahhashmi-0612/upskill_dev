@@ -1,0 +1,96 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    Site Overview Status report page.
+
+    @package   local_innovatreports/reports
+    @author    Yogesh Shirsath
+    @copyright (c) 2022 WisdmLabs (https://wisdmlabs.com/)
+    @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+}}
+{{!
+    @template local_innovatreports/reports/activeusers
+
+    Context variables required for this template:
+
+    Example context (json):
+    {
+    }
+}}
+{{> local_innovatreports/navigation }}
+{{> local_innovatreports/report-page-header }}
+<div class="report-content" id="activeusers" data-sesskey="{{sesskey}}">
+    <div id="userfilter" class="h-auto mt-2">
+        <div class="row">
+            <div class="filter-selector col-12 col-md-3 mb-3">
+                <label>{{#str}} search, local_innovatreports {{/str}}</label>
+                {{> local_innovatreports/datatable/search }}
+            </div>
+            {{# cohortfilters }}
+                <div class="filter-selector col-12 col-md-2 mb-3">
+                    <label>{{#str}} cohort, local_innovatreports {{/str}}</label>
+                    <select class="cohort-select form-control singleselect" name="cohort-select">
+                        {{#values}}
+                            <option value="{{id}}">{{name}}</option>
+                        {{/values}}
+                    </select>
+                </div>
+            {{/ cohortfilters }}
+            <div class="filter-selector col-12 col-md-3 mb-3">
+                <label>{{#str}} date, local_innovatreports {{/str}}</label>
+                <button type="button" class="btn dropdown-toggle innovatreports-calendar" data-toggle="dropdown" id="filter-dropdown" aria-expanded="false">
+                    {{# str }} last7days, local_innovatreports {{/ str }}
+                </button>
+                <div class="dropdown-menu dropdown-scrollable" aria-labelledby="filter-dropdown" role="menu">
+                    <div class="dropdown-calendar"></div>
+                    <div class="dropdown-body">
+                        <a class="dropdown-item active" role="menuitem" data-value="last7days" href="javascript:void(0)">{{#str}} last7days, local_innovatreports {{/str}}</a>
+                        <a class="dropdown-item" role="menuitem" data-value="weekly" href="javascript:void(0)">{{#str}} lastweek, local_innovatreports {{/str}}</a>
+                        <a class="dropdown-item" role="menuitem" data-value="monthly" href="javascript:void(0)">{{#str}} lastmonth, local_innovatreports {{/str}}</a>
+                        <a class="dropdown-item" role="menuitem" data-value="yearly" href="javascript:void(0)">{{#str}} lastyear, local_innovatreports {{/str}}</a>
+                        <a class="dropdown-item custom" role="menuitem" href="javascript:void(0)">
+                            <input class="border-0 p-0 bg-transparent flatpickr" placeholder="{{#str}} customdate, local_innovatreports {{/str}}" 0="data-input" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-selector col-12 table-length-input ml-auto mb-3">
+                <label>{{#str}} show, local_innovatreports {{/str}}</label>
+                {{> local_innovatreports/datatable/length }}
+            </div>
+            {{# export }}
+                {{> local_innovatreports/exportreports }}
+            {{/ export }}
+        </div>
+    </div>
+    <div class="table-responsive">
+        {{> local_innovatreports/activeuserstable }}
+    </div>
+</div>
+
+{{#setactive}}
+    {{> local_innovatreports/setactivenav }}
+{{/setactive}}
+
+{{#js}}
+M.local_innovatreports = {
+    secret: '{{{secret}}}'
+};
+
+M.util.js_pending('local_innovatreports/reports/activeusers');
+require(['local_innovatreports/reports/activeusers'], function(amd) {
+    amd.init({{contextid}});
+    M.util.js_complete('local_innovatreports/reports/activeusers');
+});
+{{/js}}

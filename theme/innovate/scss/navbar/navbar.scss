@@ -1,0 +1,48 @@
+//Navbar
+.navbar-dark .navbar-nav .show>.nav-link, .navbar-dark .navbar-nav .active>.nav-link, .navbar-dark .navbar-nav .nav-link.show, .navbar-dark .navbar-nav .nav-link.active{
+    background-color: $secondary !important;
+}
+.moremenu .nav-link.active {
+    border-bottom-color: #fff !important;
+}
+.primary-navigation .navigation .nav-link{
+    color: #fff !important;
+}
+.moremenu .nav-link:hover, .moremenu .nav-link:focus{
+    background: $secondary !important;
+    border-bottom-color: #fff !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+form.d-flex.align-items-center.editmode-switch-form {
+    color: white;
+}
+.aabtn.focus, .aabtn:focus, .btn-link.focus, .btn-link:focus, .nav-link.focus, .nav-link:focus, .editor_atto_toolbar button.focus, .editor_atto_toolbar button:focus, .editor_atto_toolbar .atto_toolbar_row.focus, .editor_atto_toolbar .atto_toolbar_row:focus, [role="button"].focus, [role="button"]:focus, .list-group-item-action.focus, .list-group-item-action:focus, input[type="checkbox"].focus, input[type="checkbox"]:focus, input[type="radio"].focus, input[type="radio"]:focus, input[type="file"].focus, input[type="file"]:focus, input[type="image"].focus, input[type="image"]:focus, .sr-only-focusable.focus, .sr-only-focusable:focus, a.dropdown-toggle.focus, a.dropdown-toggle:focus, .modal-dialog[tabindex="0"].focus, .modal-dialog[tabindex="0"]:focus, .moodle-dialogue-base .closebutton.focus, .moodle-dialogue-base .closebutton:focus, button.close.focus, button.close:focus, .form-autocomplete-selection.focus, .form-autocomplete-selection:focus, [role="treeitem"]:not([aria-expanded="true"]).focus, [role="treeitem"]:not([aria-expanded="true"]):focus
+{
+    box-shadow: none !important;
+}
+.navbar-dark a .icon, .navbar.fixed-top #usernavigation .nav-link{
+    color: #fff !important;
+}
+.dropdown-toggle::after{
+    display: none !important;
+}
+nav.navbar.fixed-top.navbar-dark.bg-primary.navbar-expand #usernavigation .usermenu .login a {
+    color: #fff !important;
+}
+#usernavigation .simplesearchform #searchform-navbar .btn.btn-close i{
+    color: $secondary !important;
+}
+
+//nav-drawer
+button.btn.drawertoggle.icon-no-margin:focus {
+    box-shadow: none !important;
+}
+//mobile logo
+.mobile-logo{
+    display: none;
+}
+//guest login message
+div.usermenu span.login.pl-2 {
+    color: white !important;
+}

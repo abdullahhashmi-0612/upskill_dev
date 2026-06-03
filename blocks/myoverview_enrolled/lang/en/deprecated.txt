@@ -1,0 +1,2 @@
+nocourses,block_myoverview_enrolled
+complete,block_myoverview_enrolled

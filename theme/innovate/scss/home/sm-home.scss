@@ -1,0 +1,29 @@
+@media (max-width: 575.69px)
+{
+    //hero section
+    .col-lg-7.main-banner-img.text-center .thumb.mb-4.rounded {
+        height: 280px !important;
+    }
+    .col-lg-5.text-center img.thumb.mb-4.rounded {
+        height: 280px !important;
+    }
+
+    div[role="main"] .course-content {
+        // width: 100% !important;
+        // padding-right: 15px !important;
+        // padding-left: 15px !important;
+        margin-right: 15px !important;
+        margin-left: 15px !important;
+    }
+}
+
+@media (max-width: 424.69px)
+{
+    //hero section
+    .col-lg-7.main-banner-img.text-center .thumb.mb-4.rounded {
+        height: 250px !important;
+    }
+    .col-lg-5.text-center img.thumb.mb-4.rounded {
+        height: 250px !important;
+    }
+}

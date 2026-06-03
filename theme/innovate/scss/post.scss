@@ -1,0 +1,228 @@
+
+
+@import "navbar/navbar.scss";
+@import "navbar/md-navbar.scss";
+@import "navbar/sm-navbar.scss";
+
+@import "general/general.scss";
+@import "general/md-general.scss";
+@import "general/sm-general.scss";
+
+@import "home/home.scss";
+@import "home/md-home.scss";
+@import "home/sm-home.scss";
+
+@import "course/course.scss";
+@import "course/md-course.scss";
+@import "course/sm-course.scss";
+
+@import "calendar/calendar.scss";
+@import "calendar/md-calendar.scss";
+@import "calendar/sm-calendar.scss";
+
+@import "footer/footer.scss";
+// @import "footer/md-footer.scss";
+// @import "footer/sm-footer.scss";
+
+@import "preloader.scss";
+
+
+
+
+
+
+/*************************** MEDIA QUERIES ******************************/
+
+
+@media (min-width: 576px){
+    #page-wrapper {
+        display: block !important;
+    }
+}
+
+@media (max-width: 767.98px){
+    #page-wrapper {
+        display: block !important;
+    }
+}
+
+@media (min-width: 992px){
+    #page.drawers{
+        height: auto !important;
+    }
+}
+@media (min-width: 768px){
+    .pagelayout-standard #page.drawers .main-inner, body.limitedwidth #page.drawers .main-inner {
+        max-width: 100%;
+    }
+}
+
+
+
+
+
+
+/******************************************* GENERAL ******************************************/
+
+
+// input[type="checkbox" i] {
+    //     background-color: $secondary !important;
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/******************************************* custom variables ******************************************/
+//navbar Variables
+// .frp-headerusername
+// {
+//     font-weight: 600;
+//     font-size: 18px;
+//     color:$primary;
+// }
+
+
+// .frp-btn-search{
+//     margin-left: 5px;
+//     border-radius: 5px;
+//     border: none !important;
+//     outline: none !important;
+// }
+// .frp-btn-search:hover, .frp-btn-search:active, .frp-btn-search:visited, .frp-btn-search:focus, .frp-btn-search:focus-visible{
+//     background: $secondary !important;
+//     border: none !important;
+//     border-radius: 5px;
+//     outline: none !important;
+// }
+
+// .frp-navbar-menu{
+//     margin-left: 20px;
+//     display: flex;
+// }
+// .frp-navbar-menu > .nav-item > .nav-link{
+//     color: #fff;
+//     padding: 0 20px;
+//     font-size: 1.1rem;
+//     transition: all 0.5s;
+// }
+// .frp-navbar-menu > .nav-item > .nav-link:hover{
+//     color: $secondary;
+//     transform: scale(1.1);
+// }
+
+
+//navbar-toggle btn
+// .frp-toggle-btn, .frp-toggle-btn:hover, .frp-toggle-btn:active, .frp-toggle-btn:focus, .frp-toggle-btn:not(:disabled):not(.disabled):active:focus{
+//     outline: none !important;
+//     border: none !important;
+//     box-shadow: none !important;
+// }
+
+
+
+/****************************************************** calendar *************************************************************/
+
+
+/**********************************************************************************************/
+//block fonerep boxes
+
+/**********************************************************************************************/
+
+
+/********************************************************************************/
+
+//featured courses block css
+
+// .top_courses.elabWithFoot:not(.list) {
+//     padding-bottom: 80px;
+// }
+// .course-desc {
+//     height: 105px;
+//     overflow: hidden auto;
+// }
+
+
+/********************************************************************/
+
+// .container {
+//     position: relative;
+//     width: 50%;
+//   }
+  
+//   .image {
+//     opacity: 1;
+//     display: block;
+//     width: 100%;
+//     height: auto;
+//     transition: .5s ease;
+//     backface-visibility: hidden;
+//   }
+  
+//   .overlay-test {
+//     transition: .5s ease;
+//     opacity: 0;
+//     position: absolute;
+//     top: 50%;
+//     left: 50%;
+//     transform: translate(-50%, -50%);
+//     -ms-transform: translate(-50%, -50%);
+//     text-align: center;
+//   }
+//   .container:hover .image {
+//     opacity: 0.3;
+// }
+
+//     .container:hover .overlay-test {
+//     opacity: 1;
+//     background-color: $secondary !important;
+//   }
+  
+//   .prew {
+//     background-color: $secondary;
+//     color: white;
+//     font-size: 16px;
+//     padding: 16px 32px;
+//     border-radius: 20px;
+//   }
+
+
+
+@media (min-width: 1200px)
+{
+    #block-region-side-pre .my_course_content_list .mc_content_list .thumb, #block-region-below-content .my_course_content_list .mc_content_list .thumb, #block-region-content .my_course_content_list .mc_content_list .thumb, .my_course_content_list .mc_content_list .thumb {
+        min-height: 150px;
+        max-height: 174px;
+        min-width: 250px;
+        max-width: 290px;
+        width: 250px;
+        height: 174px;
+    }
+
+    #block-region-side-pre .my_course_content_list .mc_content_list .thumb img, #block-region-below-content .my_course_content_list .mc_content_list .thumb img, #block-region-content .my_course_content_list .mc_content_list .thumb img, .my_course_content_list .mc_content_list .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+
+
+
+
+//dashboard
+
+
+

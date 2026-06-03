@@ -1,0 +1,18 @@
+@media (max-width: 575.69px)
+{
+    .cs_row_two.course-two.mt-3.cust-container {
+        /* width: 100% !important; */
+        margin-top: 2rem !important;
+        width: 100% !important;
+    }
+    #region-main .cust-container.course-activity{
+        width: 100% !important;
+    }
+    div[role="main"] .course-content {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+    .cs_overview.course-two-cs_overview img {
+        width: 90% !important;
+    }
+}

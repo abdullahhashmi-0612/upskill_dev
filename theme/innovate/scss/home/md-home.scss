@@ -1,0 +1,53 @@
+@media (max-width: 1280px)
+{
+    .col-lg-5.main-banner-text.frp-pl-7.frp-mt-3 {
+        padding-left: 30px !important;
+    }
+}
+@media (max-width: 1200px)
+{
+    // #page-site-index .secondary-navigation.d-print-none {
+    //     position: absolute;
+    //     top: 0;
+    //     left: 25%;
+    //     background: transparent;
+    //     z-index: 2!important;
+    // }
+    .col-lg-5.text-center img.thumb.mb-4.rounded {
+        height: 380px !important;
+    }
+}
+@media (max-width: 991.76px)
+{
+    //secondary nav
+    // #page-site-index .secondary-navigation.d-print-none {
+    //     position: absolute;
+    //     top: 60px;
+    //     left: 0;
+    //     background: transparent;
+    //     z-index: 2!important;
+    // }
+    //hero section dashboard/login button
+    .col-lg-5.main-banner-text.frp-pl-7.frp-mt-3 a.btn.btn-secondary.crt-btn {
+        margin-bottom: 0 !important;
+    }
+    .container-fluid.started-course .cust-container .row .col-lg-1{
+        padding: 0 !important;
+    }
+    .container-fluid.started-course .cust-container .row .col-lg-6{
+        padding-top: 0 !important;
+    }
+    .container-fluid.started-course .cust-container .row .col-lg-6 h1, .container-fluid.started-course .cust-container .row .col-lg-6 p{
+        text-align: center !important;
+    }
+}
+@media (max-width: 767.69px)
+{
+    //hero section
+    .col-lg-7.main-banner-img.text-center .thumb.mb-4.rounded {
+        height: 380px !important;
+    }
+    .col-lg-5.text-center img.thumb.mb-4.rounded {
+        height: 380px !important;
+    }
+}

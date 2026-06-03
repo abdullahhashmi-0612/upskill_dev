@@ -1,0 +1,308 @@
+
+
+//*************************************Home General things***********************************************
+#page-site-index #page.drawers
+{
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#page-site-index #page-header{
+    display: none;
+}
+
+// #page-site-index .secondary-navigation.d-print-none {
+//     position: absolute;
+//     top: 0;
+//     left: 30%;
+//     background: transparent;
+//     z-index: 2 !important;
+// }
+#page-site-index .secondary-navigation .navigation, 
+#page-site-index .secondary-navigation .moremenu .nav-tabs{
+    background-color: transparent !important;
+}
+
+
+#page-site-index #page.drawers .main-inner {
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+
+#page-site-index #page.drawers div[role="main"]{
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+
+
+//**************************************** Hero Section ************************************************
+#page-site-index .card{
+    border: none !important;
+}
+#page-site-index #region-main-box{
+    padding: 0;
+}
+#page-site-index .block_fonerep_slider > .card-body{
+    padding: 19px 0 !important;
+}
+// #page-site-index #page-header{
+//     display: none !important;
+// }
+// #page-site-index .card-title{
+//     display: none !important;
+// }
+
+#page-site-index .block_fonerep_slider > .card-body > .card-text{
+    margin-top: 0 !important;
+}
+
+
+//**************************************** Boxes Section ************************************************
+.frp-box{
+    height: 360px;
+    background: $primary;
+    // margin: 10px;
+    box-sizing: border-box;
+    padding: 40px;
+    border-radius: 10px;
+    overflow: auto;
+}
+
+.frp_box_icon{
+    background: $secondary;
+    width: 50px;
+    display: flex;
+    text-align: center;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.icon_hvr_img_box.elab-box[data-elab-c=color1]:hover{
+    background-color: $primary !important;
+}
+.icon_hvr_img_box:before {
+    background-color: $primary;
+    border: 1px solid rgb(234,235,240);
+    border-radius: 4px;
+    bottom: 0;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    border-radius: 10px;
+    -webkit-transition: all .3s ease 0s;
+    -moz-transition: all .3s ease 0s;
+    -o-transition: all .3s ease 0s;
+    transition: all .3s ease 0s;
+    color: white !important;
+}
+
+.icon_hvr_img_box.elab-box .details h5, .icon_hvr_img_box.elab-box .details p, .icon_hvr_img_box.elab-box .icon {
+    color: #fff!important;
+}
+
+.icon_hvr_img_box.elab-box .icon {
+    text-align: center;
+    font-size: 30px;
+    background: rgb(235,119,24);
+    background: linear-gradient(90deg,rgba(235,119,24,.8603816526610644) 24%,rgba(235,149,24,.7287289915966386) 69%,rgba(235,176,24,.9136029411764706) 100%);
+    width: 50px;
+    border-radius: 50%;
+    color: #ffffff!important;
+}
+
+.icon_hvr_img_box .icon {
+    color: $primary;
+    font-size: 48px;
+    margin-bottom: 8px;
+    position: relative;
+    text-align: center;
+    -webkit-transition: all .4s ease 0s;
+    -moz-transition: all .4s ease 0s;
+    -o-transition: all .4s ease 0s;
+    transition: all .4s ease 0s;
+}
+
+
+//**************************************** Featured Courses Section ************************************************
+.c_desc {
+    text-align: left;
+    overflow: hidden;
+    max-height: 5ch;
+    font-size: 0.8rem !important;
+}
+.top_courses:not(.list) {
+    height: calc(100% - 30px) !important;
+    padding-bottom: 50px;
+    margin-bottom: 0;
+}
+.top_courses {
+    background-color: #fff;
+    border: 2px solid #eee;
+    border-radius: 5px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    position: relative;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -o-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+}
+::selection {
+    background: #222;
+    color: #fff;
+    text-shadow: none;
+}
+
+ .top_courses:hover {
+    box-shadow: 0 0 30px 0 rgb(32 32 32 / 15%);
+}
+
+.top_courses:hover {
+    -webkit-box-shadow: 0 0 30px 0 rgb(32 32 32 / 15%);
+    -moz-box-shadow: 0 0 30px 0 rgba(32,32,32,.15);
+    -o-box-shadow: 0 0 30px 0 rgba(32,32,32,.15);
+    box-shadow: 0 0 30px 0 rgb(32 32 32 / 15%);
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -o-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+}
+
+.top_courses .thumb {
+    height: 192px!important;
+}
+.top_courses .thumb {
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flex;
+    display: -o-flex;
+    display: flex;
+    position: relative;
+}
+
+.top_courses .thumb:before {
+    background-color: rgba(0,0,0,.3);
+    bottom: 0;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+ .img-whp, .courses.courses_container .img-whp, .shop_product_slider .img-whp,  .img-whp, .block_fonerep_course_grid .img-whp, .img-whp, .top_courses .img-whp {
+    object-fit: cover!important;
+    width: 100%;
+}
+
+.top_courses .thumb .overlay {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.our-courses .top_courses:hover .thumb .overlay:before {
+    background-color: $secondary;
+    opacity: .4;
+}
+.top_courses:hover .thumb .overlay:before {
+    background-color: rgba(0,0,0,.4);
+    bottom: 0;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    opacity: 1;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -o-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+}
+
+.top_courses .thumb .overlay:before {
+    background-color: rgba(0,0,0,.4);
+    bottom: 0;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    opacity: 0;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -o-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+}
+
+.top_courses .thumb .overlay .tag, .feat_property .details .tc_content .tag {
+    background-color: #f0d078;
+    color: #fff;
+}
+.top_courses .thumb .overlay .tag {
+    display: inline-block;
+}
+.top_courses .thumb .overlay .tag, .top_courses .thumb .overlay .tc_preview_course {
+    -webkit-transform: scale(0);
+    -moz-transform: scale(0);
+    -ms-transform: scale(0);
+    -o-transform: scale(0);
+    transform: scale(0);
+    -webkit-transition: all 0.3s ease 0s;
+    -moz-transition: all 0.3s ease 0s;
+    -o-transition: all 0.3s ease 0s;
+    transition: all 0.3s ease 0s;
+}
+.top_courses:hover .thumb .overlay .tag, .top_courses:hover .thumb .overlay .tc_preview_course {
+    -webkit-transform: scale(0);
+    -moz-transform: scale(0);
+    -ms-transform: scale(0);
+    -o-transform: scale(0);
+    transform: scale(1) !important;
+    -webkit-transition: all 0.3s ease 0s;
+    -moz-transition: all 0.3s ease 0s;
+    -o-transition: all 0.3s ease 0s;
+    transition: all 0.3s ease 0s;
+}
+ .top_courses .thumb .overlay .tag {
+    background-color: #c75533;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 13px;
+    height: 30px;
+    line-height: 10px;
+    margin-top: 15px;
+    margin-left: 20px;
+    padding: 10px;
+    text-align: center;
+    width: fit-content;
+}
+
+.top_courses .thumb .overlay .tc_preview_course {
+    bottom: 0;
+    color: #fff;
+    left: 0;
+    margin: 0 auto;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 48%;
+}
+.tc_content.text-red.m-3 h3.text-primary.font-weight-bold.text-left {
+    font-size: 1.3rem !important;
+}
+#page-site-index .card-body{
+    padding: 0 !important;
+}
+
+#page-site-index #our-top-courses{
+    background: #F5F5F5;
+}

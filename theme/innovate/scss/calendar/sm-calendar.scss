@@ -1,0 +1,15 @@
+
+@media (max-width:575.69px)
+{
+    .frp-calendar-cust-selector{
+        flex-direction: column !important;
+        align-items: center;
+    }
+    
+    a.next_month.pull-right.font-weight-bold.mt-3, a.previous_moth.pull-left.font-weight-bold.mt-3{
+        font-size: 12px;
+    }
+    h2.current.font-weight-bold.frp-mt--5 {
+        font-size: 15px;
+    }
+}

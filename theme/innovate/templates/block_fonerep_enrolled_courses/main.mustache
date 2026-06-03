@@ -1,0 +1,58 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_fonerep_enrolled_courses/main
+
+    This template renders the main content area for the fonerep_enrolled_courses block.
+
+    Example context (json):
+    {}
+}}
+
+<div id="block-fonerep_enrolled_courses-{{uniqid}}" class="block-fonerep_enrolled_courses block-cards" data-region="fonerep_enrolled_courses" role="navigation">
+    <hr class="mt-0"/>
+
+    <div data-region="filter" class="d-flex align-items-center my-2" aria-label="{{#str}} aria:controls, block_fonerep_enrolled_courses {{/str}}">
+        {{> block_fonerep_enrolled_courses/nav-grouping-selector }}
+
+        {{> block_fonerep_enrolled_courses/nav-search-widget }}
+
+        {{> block_fonerep_enrolled_courses/nav-sort-selector }}
+
+        {{#displaydropdown}}
+            {{> block_fonerep_enrolled_courses/nav-display-selector }}
+        {{/displaydropdown}}
+    </div>
+
+    <div class="container-fluid p-0">
+        {{> block_fonerep_enrolled_courses/courses-view }}
+    </div>
+</div>
+{{#js}}
+require(
+[
+    'jquery',
+    'block_fonerep_enrolled_courses/main',
+],
+function(
+    $,
+    Main
+) {
+    var root = $('#block-fonerep_enrolled_courses-{{uniqid}}');
+    Main.init(root);
+});
+{{/js}}

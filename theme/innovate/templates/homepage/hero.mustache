@@ -1,0 +1,28 @@
+<div class="container-fluid main-banner pt-5" style="background-color: #f5f5f5;">
+    <div class="row mt-5">
+        <div class="col-lg-5 main-banner-text frp-pl-7 frp-mt-3">
+
+            <h3 style="font-weight: 400;" class="text-primary">{{{home_subtitle}}}</h3>
+            <br>
+            <h2 class="font-weight-bold text-primary display-4 mb-10">{{{home_title}}}</h2>
+            <br><br>
+            <p class="text-grey">{{{home_description}}}</p>
+            
+            {{#noid}}
+                <a href="{{{config.wwwroot}}}/login/" class="btn btn-secondary crt-btn" style="margin-bottom: 8% ;" role="button">Login/Register</a>
+            {{/noid}}
+            {{#userid}}
+                <a href="{{{config.wwwroot}}}/my/" class="btn btn-secondary crt-btn" style="margin-bottom: 8% ;" role="button">Dashboard</a>
+            {{/userid}}
+        </div>
+        
+        <div class="col-lg-7 main-banner-img text-center">
+            {{#home_main_image}}
+            <img class="thumb mb-4 rounded" src="{{{home_main_image}}}" alt="Slider Image"  height="480" />
+            {{/home_main_image}}
+            {{^home_main_image}}
+            <img class="thumb mb-4 rounded" src="{{{config.wwwroot}}}/theme/innovate/images/Placeholder.png" alt="Slider Image"  height="480" />
+            {{/home_main_image}}
+        </div>
+    </div>
+</div>

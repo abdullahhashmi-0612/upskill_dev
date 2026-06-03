@@ -1,0 +1,27 @@
+/* width */
+.path-local-innovatreports ::-webkit-scrollbar,
+.path-admin-report-innovatReport ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    border-radius: 0;
+}
+
+/* Track */
+.path-local-innovatreports ::-webkit-scrollbar-track,
+.path-admin-report-innovatReport ::-webkit-scrollbar-track {
+    border-radius: 0;
+    background: #fff;
+}
+
+/* Handle */
+.path-local-innovatreports ::-webkit-scrollbar-thumb,
+.path-admin-report-innovatReport ::-webkit-scrollbar-thumb {
+    border-radius: 0;
+    background: #888;
+}
+
+/* Handle on hover */
+.path-local-innovatreports ::-webkit-scrollbar-thumb:hover,
+.path-admin-report-innovatReport ::-webkit-scrollbar {
+    background: #555;
+}

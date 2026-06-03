@@ -1,0 +1,48 @@
+# Local Moodle secrets and machine-specific config.
+/config.php
+/config.php.bak.*
+/.env
+/.env.*
+
+# Dependency directories restored by package managers.
+/node_modules/
+/vendor/
+
+# Generated assets and build output.
+/dist/
+/build/
+/coverage/
+/.sass-cache/
+
+# Moodle runtime/cache data that should not be committed.
+/localcache/
+/muc/
+/temp/
+/trashdir/
+/sessions/
+/filedir/
+
+# Logs, backups, archives, and database dumps.
+*.log
+*.bak
+*.backup
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local test output.
+/phpunit.xml
+/phpunit.xml.bak
+/behat.yml
+/behat.yml.bak

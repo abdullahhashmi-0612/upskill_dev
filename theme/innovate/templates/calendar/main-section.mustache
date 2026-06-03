@@ -1,0 +1,20 @@
+<div class="cust-container calendar-main-section">
+    <div class="row frp-mt-5 frp-mb-5">
+        <div class="col-lg-6  col-md-10 col-sm-12">
+            <p class="text-primary font-weight-bold">{{{calendar_subtitle}}}</p>
+            <h1 class="text-primary font-weight-bold">{{{calendar_title}}}</h1>
+            <span class="text-gray">{{{calendar_description}}}</span>
+        
+        </div>
+        <div class="col-lg-6">
+            <div class="calendar-img-wrapper pull-right">
+                {{#calendar_img}}
+                <img class="rounded-circle" style="height: 100%;"  src="{{{calendar_img}}}" alt="{{{calendar_img}}}">
+                {{/calendar_img}}
+                {{^calendar_img}}
+                <img class="rounded-circle" style="height: 100%; width: 100%;"  src="{{config.wwwroot}}/theme/innovate/images/Placeholder.png" alt="Default Image">
+                {{/calendar_img}}
+            </div>
+        </div>
+    </div>
+</div>

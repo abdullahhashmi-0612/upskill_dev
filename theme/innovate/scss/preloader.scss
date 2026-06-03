@@ -1,0 +1,32 @@
+//Preloader
+.preloader {
+    background-color: #ffffff;
+    @if $preloader == 1{
+        background-image: $default;
+    }
+
+    @if $preloader == 2{
+        background-image: $rocket;
+    }
+
+    @if $preloader == 3{
+        background-image: $spinner;
+
+    }
+    @if $preloader == 4{
+        background-image: $settings;
+
+    }
+    @if $preloader == 5{
+        background-image: $fidget;
+    }
+    // preloader_image
+    background-position: center center;
+    background-repeat: no-repeat;
+    height: 100%;
+    left: 0px;
+    position: fixed;
+    top: 0px;
+    width: 100%;
+    z-index: 9999999;
+}

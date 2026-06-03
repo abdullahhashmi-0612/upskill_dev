@@ -1,0 +1,2 @@
+nocourses,block_myoverview_completed
+complete,block_myoverview_completed

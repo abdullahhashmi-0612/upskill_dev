@@ -1,0 +1,158 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    All Learner Summary report page.
+
+    @package   local_innovatreports/reports
+    @author    Yogesh Shirsath
+    @copyright (c) 2022 WisdmLabs (https://wisdmlabs.com/)
+    @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+}}
+{{!
+    @template local_innovatreports/reports/studentengagement
+
+    Context variables required for this template:
+
+    Example context (json):
+    {
+    }
+}}
+{{> local_innovatreports/navigation }}
+{{> local_innovatreports/report-page-header }}
+
+<div class="report-content" id="studentengagement" data-sesskey="{{sesskey}}">
+    <div id="userfilter" class="h-auto mt-2">
+        <div class="row">
+            {{# cohortfilters }}
+                <div class="filter-selector col-12 col-lg-3 col-md-4 mb-3">
+                    <label>{{#str}} cohort, local_innovatreports {{/str}}</label>
+                    {{> local_innovatreports/filters/cohorts_filter }}
+                </div>
+            {{/ cohortfilters }}
+            <div class="filter-selector col-12 col-lg-3 col-md-4 mb-3">
+                <label>{{#str}} course, local_innovatreports {{/str}}</label>
+                {{> local_innovatreports/filters/courses_filter }}
+            </div>
+            {{# groups }}
+                <div class="filter-selector col-12 col-lg-3 col-md-4 mb-3">
+                    <label>{{#str}} group, local_innovatreports {{/str}}</label>
+                    {{> local_innovatreports/filters/groups_filter }}
+                </div>
+            {{/ groups }}
+        </div>
+    </div>
+
+    {{> local_innovatreports/summary/summary-card }}
+
+    <div id="userfilter" class="h-auto mt-2 mb-2">
+        <div class="row">
+            <div class="filter-selector col-12 col-lg-3 col-md-4 mb-3">
+                <label>{{#str}} search, local_innovatreports {{/str}}</label>
+                {{> local_innovatreports/datatable/search }}
+            </div>
+            <div class="filter-selector col-12 col-lg-3 col-md-4 mb-3">
+                <label>{{#str}} inactive, local_innovatreports {{/str}}</label>
+                <select class="inactive-select form-control singleselect">
+                    <option value="0">{{#str}} allusers, local_innovatreports {{/str}}</option>
+                    <option value="1">{{#str}} since1week, local_innovatreports {{/str}}</option>
+                    <option value="2">{{#str}} since2weeks, local_innovatreports {{/str}}</option>
+                    <option value="3">{{#str}} since1month, local_innovatreports {{/str}}</option>
+                    <option value="4">{{#str}} since1year, local_innovatreports {{/str}}</option>
+                </select>
+            </div>
+
+            <div class="filter-selector col-12 table-length-input ml-auto mb-3">
+                <label>{{#str}} show, local_innovatreports {{/str}}</label>
+                {{> local_innovatreports/datatable/length }}
+            </div>
+            {{# export }}
+                {{> local_innovatreports/exportreports }}
+            {{/ export }}
+        </div>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    <div class="text-left">{{#str}} student, core_grades {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} email, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">Clinic Name </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} status, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} lastaccesson, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} enrolledcourses, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} inprogresscourse, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} completecourse, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} completionprogress, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} totalgrade, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} timespentonlms, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} timespentoncourse, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} activitiescompleted, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} visitsoncourse, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} completedassign, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} completedquiz, local_innovatreports {{/str}} </div>
+                </th>
+                <th>
+                    <div class="text-left">{{#str}} completedscorm, local_innovatreports {{/str}} </div>
+                </th>
+            </tr>
+        </thead>
+    </table>
+    
+</div>
+
+{{#setactive}}
+    {{> local_innovatreports/setactivenav }}
+{{/setactive}}
+
+{{#js}}
+M.local_innovatreports = {
+    secret: '{{{secret}}}'
+};
+
+M.util.js_pending('local_innovatreports/reports/studentengagement');
+require(['local_innovatreports/reports/studentengagement'], function(amd) {
+    amd.init();
+    M.util.js_complete('local_innovatreports/reports/studentengagement');
+});
+{{/js}}

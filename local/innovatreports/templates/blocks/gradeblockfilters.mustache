@@ -1,0 +1,22 @@
+<div class="row">
+    {{# cohort }}
+        <div class="filter-selector col-12 col-md-6 mb-1">
+            <label>{{#str}} cohort, local_innovatreports {{/str}}</label>
+            {{> local_innovatreports/filters/cohorts_filter }}
+        </div>
+    {{/ cohort }}
+    <div class="filter-selector col-12 col-md-6 mb-1">
+        <label>{{#str}} course, local_innovatreports {{/str}}</label>
+        {{> local_innovatreports/filters/courses_filter }}
+    </div>
+    {{# group }}
+        <div class="filter-selector col-12 col-md-6 mb-1">
+            <label>{{#str}} group, local_innovatreports {{/str}}</label>
+            {{> local_innovatreports/filters/groups_filter }}
+        </div>
+    {{/ group }}
+    <div class="filter-selector col-12 col-md-6 mb-1">
+        <label>{{#str}} user, local_innovatreports {{/str}}</label>
+        {{> local_innovatreports/filters/students_filter }}
+    </div>
+</div>

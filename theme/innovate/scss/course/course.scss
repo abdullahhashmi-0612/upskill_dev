@@ -1,0 +1,334 @@
+//*************************************** course page ***************************************
+
+#page-course-view-topics #page-header{
+    display: none;
+}
+
+
+
+#page-course-view-topics .secondary-navigation .navigation, 
+#page-course-view-topics .secondary-navigation .moremenu .nav-tabs{
+    background-color: transparent !important;
+}
+//course css
+#page-course-view-topics .card{
+    border: none !important;
+}
+#page-course-view-topics .cs_row_two .cs_overview {
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(237,239,247);
+    border-radius: 5px;
+    background-color: rgba(42,53,59,0);
+    margin-bottom: 30px;
+    padding: 30px;
+    box-shadow: 0 0 10px 2px #e1dede;
+}
+
+//description css
+.cs_row_two .cs_overview .title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #0a0a0a;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.cs_row_two .cs_overview h4 {
+    font-family: "Nunito";
+    font-size: 18px;
+    color: rgb(59,59,59);
+    line-height: 1.333;
+    margin-bottom: 10px;
+}
+
+.cs_row_two .cs_overview p {
+    font-family: "Open Sans";
+    font-size: 15px;
+    color: rgb(126,126,126);
+    line-height: 1.6;
+}
+
+// ul styles
+.cs_row_two .cs_overview ul.cs_course_syslebus, .cs_row_two .cs_overview ul.cs_course_syslebus2 {
+    display: inline-block;
+}
+.cs_row_two .cs_overview ul.cs_course_syslebus {
+    margin-bottom: 17px;
+    margin-right: 100px;
+}
+ul.cs_course_syslebus, ul.cs_course_syslebus2, ul.list_requiremetn {
+    list-style: none;
+    margin-left: 0;
+}
+
+
+ul.list_requiremetn {
+    list-style: none;
+    margin-left: 0;
+}
+
+//li
+.cs_row_two .cs_overview ul.cs_course_syslebus li p, .cs_row_two .cs_overview ul.cs_course_syslebus2 li p {
+    font-family: "Open Sans";
+    font-size: 15px;
+    color: rgb(126,126,126);
+    display: inline;
+    line-height: 2.8;
+    margin-bottom: 0;
+    padding-left: 10px;
+}
+.cs_row_two .cs_overview ul.list_requiremetn li i {
+    font-size: 10px;
+    color: rgb(126,126,126);
+}
+.cs_row_two .cs_overview ul.list_requiremetn li p {
+    color: rgb(126,126,126);
+    font-family: "Open Sans";
+    font-size: 15px;
+    display: inline;
+    line-height: 2.667;
+    margin-bottom: 0;
+    padding-left: 13px;
+}
+//Course content List Items | Course Page
+#page-course-view-topics .course-content li {
+    list-style: none;
+}
+
+
+#page-course-view-topics #page-heading-button {
+    position: fixed;
+    bottom: 11px;
+    left: 150px;
+    z-index:2;
+    border: none;
+}
+#page-course-view-topics #page-heading-button .page-context-header {
+    display: none;
+}
+#page-course-view-topics #page-heading-button .btn.btn-secondary {
+    height: 45px;
+}
+
+#page-course-view-topics .fa.fa-check{
+    color: #7e7e7e !important;
+}
+
+
+
+#page-course-view-topics #page.drawers div[role="main"]{
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+#page-course-view-topics div[role="main"] .course-content {
+    width: 70%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+
+    border-style: solid;
+    border-width: 2px;
+    border-color: #edeff7;
+    border-radius: 5px;
+    background-color: rgba(42,53,59,0);
+    // margin: 0 65px;
+    // padding: 20px;
+    box-shadow: 0 0 10px 2px #e1dede;
+}
+
+
+.stateready {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.course-section-header.d-flex {
+    background-color: $secondary;
+    padding: 0.8rem;
+    border-radius: 5px;
+    color: white;
+}
+
+#page-course-view-topics span.dir-rtl-hide i {
+    color: white;
+}
+.section-collapsemenu.collapsed .expandall {
+    color: white;
+}
+span.collapseall.text-nowrap {
+    color: white;
+}
+
+.fa-chevron-down:before {
+    content: "";
+    color: white;
+}
+li.course-section .icons-collapse-expand:focus, li.course-section .icons-collapse-expand:hover{
+    background-color: transparent !important;
+}
+
+
+
+/******************************************* course overview blocks **********************************************/
+
+.my_course_content {
+    border-radius: 5px;
+    background-color: rgb(255,255,255);
+    -webkit-box-shadow: 0 1px 4px 0 rgb(0 0 0 / 9%);
+    -moz-box-shadow: 0 1px 4px 0 rgba(0,0,0,.09);
+    box-shadow: 0 1px 4px 0 rgb(0 0 0 / 9%);
+    position: relative;
+    padding: 20px 0 0;
+}
+
+.my_course_content_list {
+    position: relative;
+}
+
+.my_course_content_list .mc_content_list:hover {
+    background-color: #f9fafc;
+}
+.my_course_content_list .mc_content_list {
+    position: relative;
+    border-bottom: 1px solid #eee;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flex;
+    display: -o-flex;
+    display: flex;
+    padding: 30px;
+}
+.my_course_content_list .mc_content_list .thumb {
+    display: -webkit-inline-flex;
+    display: -moz-inline-flex;
+    display: -ms-inline-flex;
+    display: -o-inline-flex;
+    display: inline-flex;
+    margin-right: 20px;
+    min-height: 150px;
+    max-height: 174px;
+    min-width: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.my_course_content_list .mc_content_list .thumb img {
+    border-radius: 5px;
+}
+
+.my_course_content_list .mc_content_list:hover .thumb .overlay {
+    -webkit-transform: scale(1);
+    -moz-transform: scale(1);
+    -o-transform: scale(1);
+    transform: scale(1);
+    text-align: center;
+}
+
+.my_course_content_list .mc_content_list .thumb .overlay {
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 5px;
+    text-align: center;
+    bottom: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: 100%;
+    -webkit-transform: scale(0);
+    -moz-transform: scale(0);
+    -o-transform: scale(0);
+    transform: scale(0);
+    -webkit-transition: all 0.3s ease 0s;
+    -moz-transition: all 0.3s ease 0s;
+    -o-transition: all 0.3s ease 0s;
+    transition: all 0.3s ease 0s;
+}
+
+.my_course_content_list .mc_content_list .thumb .overlay ul {
+    margin-top: 0;
+    position: relative;
+    top: calc(50% - 18px);
+}
+
+.my_course_content_list .mc_content_list .thumb .overlay ul li {
+    border-radius: 17.5em;
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(255,255,255);
+    background-color: transparent;
+    height: 35px;
+    text-align: center;
+    width: 100px;
+}
+.my_course_content_list .mc_content_list .thumb .overlay ul li:hover {
+  border-color: $secondary !important;
+}
+#page-course-index-category #page-header {
+    margin-top: 1rem;
+}
+#page-course-index-category .secondary-navigation.d-print-none {
+    position: absolute;
+    top: 0;
+    left: 40%;
+    background: transparent;
+    z-index: 2!important;
+}
+
+#page-course-index-category .details .mc_content, #page-my-index .details .mc_content{
+    padding-left: 10% !important;
+}
+
+.elab_mc_content_header {
+    clear: both;
+    width: 100%;
+    float: left;
+}
+
+.elab_mc_content_header_details {
+    float: left;
+}
+
+.my_course_content_list .mc_content_list .details .mc_content .subtitle {
+    font-size: 15px;
+    font-family: "Open Sans";
+    color: rgb(126,126,126);
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+.my_course_content_list h5.title {
+    font-size: 18px;
+    font-weight: 600;
+    font-family: "Nunito",sans-serif;
+}
+
+.blog_tag_widget .title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #0a0a0a;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.elab_mc_progress {
+    max-width: 300px;
+    margin: 5px 0;
+    display: inline-block;
+    min-width: 200px;
+}
+
+.elab_mc_progress .progress {
+    margin: 2px 0 3px;
+    border: 1px solid #eee;
+}
+
+.progress-bar {
+    background-color: $secondary !important;
+}
+.my_course_content_list .mc_content_list .thumb .overlay ul li span {
+    color: #fff;
+    font-size: 14px;
+    line-height: 2.2;
+}

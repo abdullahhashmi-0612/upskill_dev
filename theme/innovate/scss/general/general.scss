@@ -1,0 +1,355 @@
+#page-header
+{
+    background-color: $secondary !important;
+    color: white !important;
+    border-radius: 10px !important;
+}
+
+// #region-main {
+//     overflow-x: hidden;
+//     overflow-y: visible;
+//     background-color: #fff;
+// }
+//buttons
+.btn-outline-secondary:hover {
+    color: #fff;
+    background-color: $secondary !important;
+    border-color: $secondary !important; 
+}
+
+.btn-outline-secondary:focus, .btn-outline-secondary.focus {
+    box-shadow: 0 0 0 0.2rem $secondary;
+    border-color: $secondary;
+    outline: none !important;
+}
+
+.btn-info:focus, .btn-info.focus, .btn-secondary:focus, .btn-secondary.focus, .btn-primary:focus, .btn-primary.focus  {
+    box-shadow: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+}
+
+.btn-outline-secondary:not(:disabled):not(.disabled):active:focus, .btn-outline-secondary:not(:disabled):not(.disabled).active:focus, .show>.btn-outline-secondary.dropdown-toggle:focus {
+    box-shadow: 0 0 0 0.2rem $secondary;
+}
+
+//dropdown items color
+.dropdown-item:active, .dropdown-item:hover, .dropdown-item:focus, .dropdown-item:focus-within {
+    outline: 0;
+    background-color: $secondary !important;
+    color: #fff;
+}
+//general things
+.cust-container{
+    width: 80%;
+    margin: auto;
+}
+.font-weight-bold {
+    font-weight: 500!important;
+}
+.form-control:focus {
+    color: #495057;
+    background-color: #fff;
+    border-color: $secondary;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem $secondary;
+}
+
+.nav-tabs .nav-link.active{
+    color: $secondary;
+    background-color: #fff;
+    border-color: #dee2e6 #dee2e6 #fff;
+}
+
+.activityiconcontainer.collaboration {
+    background-color: $primary !important;
+}
+
+#page-header h1.h2 {
+    font-weight: 600 !important;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.aalink.focus, a.focus.autolink, .aalink:focus, a.autolink:focus, #page-footer a:not([class]).focus, #page-footer a:not([class]):focus, .arrow_link.focus, .arrow_link:focus, a:not([class]).focus, a:not([class]):focus, .activityinstance>a.focus, .activityinstance>a:focus{
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+//site administration
+ul.nav.more-nav.nav-tabs a.nav-link.active.active_tree_node {
+    background-color: $secondary;
+    color: #fff;
+}
+
+.btn-light:focus, .btn-light.focus{
+    outline: none !important;
+    box-shadow: none !important;
+}
+//navbar Edit button
+.custom-control-input:checked~.custom-control-label::before {
+    background-color: $secondary !important;
+}
+
+//******************************************** Custom Variables ********************************************
+.frp-bor-non{
+    border: none !important;
+}
+.frp-flex {
+    display: flex;
+}
+.frp-direction-column{
+    flex-direction: column;
+}
+.frp-align-center{
+    align-items: center;
+}
+.frp-justify-space-between{
+    justify-content: space-between;
+}
+.frp-mt-3{
+    margin-top: 3rem;
+}
+.frp-mt-5{
+    margin-top: 5rem;
+}
+.frp-mr-8{
+    margin-right: 8rem;
+}
+.frp-mr-5{
+    margin-right: 5rem;
+}
+.frp-mt--5{
+    margin-top: -5px;
+}
+.frp-mb-10{
+    margin-bottom: 10rem;
+}
+.frp-mb-5{
+    margin-bottom: 5rem;
+}
+.frp-mb-8{
+    margin-bottom: 8rem;
+}
+.frp-pl-7{
+    padding-left: 7rem !important;
+}
+.frp-mx-5 {
+    margin: 0 5rem !important;
+}
+.m12{
+    margin: 12px;
+}
+.frp-box-shadow{
+    border-style: solid;
+    border-width: 2px;
+    border-color: #edeff7;
+    border-radius: 5px;
+    background-color: rgba(42,53,59,0);
+    margin: 0px 65px;
+    padding: 20px;
+    box-shadow: 0 0 10px 2px #e1dede;
+}
+
+
+
+// back to top
+
+// #goto-top-link {
+//     visibility: hidden;
+//     opacity: 0;
+//     transition: opacity 0.7s ease 0s,visibility 0.1s ease 0.8s;
+//     display: block;
+//     position: fixed;
+//     bottom: 50px;
+//     right: 0;
+// }
+// #goto-top-link {
+//     visibility: hidden;
+//     opacity: 0;
+//     transition: opacity 0.7s ease 0s,visibility 0.1s ease 0.8s;
+//     display: block;
+//     position: fixed;
+//     bottom: 50px;
+//     right: 0;
+// }
+// body.scrolled #goto-top-link {
+//     opacity: 1 !important;
+//     visibility: visible !important;
+//     transition: visibility 0s ease 0s,opacity 0.7s ease 0.1s;
+// }
+// #goto-top-link a {
+//     position: absolute;
+//     right: 0;
+//     transform: translateY(-100%);
+// }
+
+.secondary-navigation.d-print-none {
+    position: absolute;
+    top: 0;
+    left: 30%;
+    background: transparent;
+    z-index: 2 !important;
+}
+
+#goto-top-link{
+    position: absolute !important;
+    right: 0 !important;
+}
+//page header breadcrumbs
+.breadcrumb-item+.breadcrumb-item::before {
+    float: left;
+    padding-right: 0.5rem;
+    content: "/";
+    color: white !important;
+}
+.breadcrumb:not(:empty) .breadcrumb-item{
+    display: inline !important;
+}
+.breadcrumb .breadcrumb-item:first-child{
+    text-align: right !important;
+}
+.breadcrumb:first-child a{
+    color: white !important;
+}
+
+//page-header user button
+a#message-user-button {
+    color: white !important;
+}
+//reports page-header
+#page-admin-reportbuilder-index #page-header{
+    margin-top: 1rem !important;
+}
+#page-header{
+    margin-top: 1rem !important;
+}
+//switch to role page-header
+#page-admin-reportbuilder-index #page-header{
+    margin-top: 1rem !important;
+}
+#page-course-switchrole #page-header{
+    margin-top: 1rem !important;
+}
+#page-admin-theme-index #page-header{
+    margin-top: 1rem !important;
+}
+//site administration page-header
+#page-admin-search #page-header {
+    margin-top: 1rem;
+}
+//site administration theme setting page-header
+#page-admin-setting-themesettinginnovate #page-header {
+    margin-top: 1rem;
+}
+//site administration secondary nav
+#page-admin-search .secondary-navigation.d-print-none {
+    position: absolute;
+    top: 0;
+    left: 25%;
+    background: transparent;
+    z-index: 2!important;
+}
+#page-admin-setting-themesettinginnovate .secondary-navigation.d-print-none {
+    position: absolute;
+    top: 0;
+    left: 25%;
+    background: transparent;
+    z-index: 2!important;
+}
+#page-admin-theme-index .secondary-navigation.d-print-none {
+    position: absolute;
+    top: 0;
+    left: 24%;
+    background: transparent;
+    z-index: 2!important;
+}
+
+//region main
+// #page-content #region-main-box #region-main div[role="main"] {
+//     margin-right: 15px;
+//     margin-left: 15px;
+// }
+
+//profile page
+
+#page-user-profile .userprofile
+{
+    margin: 0.5rem 0 3rem 0 !important;
+}
+
+#page-user-profile #region-main
+{
+    background-color: transparent !important;
+}
+
+.profpage {
+    border-radius: 5px;
+    height: 95%;
+    background-color: rgb(255,255,255);
+    -webkit-box-shadow: 0 1px 4px 0 rgb(0 0 0 / 9%);
+    -moz-box-shadow: 0 1px 4px 0 rgba(0,0,0,.09);
+    box-shadow: 0 1px 4px 0 #c3ccd9;
+    padding: 30px;
+}
+.b0 {
+    border-width: 0px!important;
+    margin-bottom: 10px;
+}
+
+#page-user-profile .content ul {
+    list-style: none;
+}
+.custom-select{
+    border-radius: 5px;
+}
+.custom-select:focus {
+    border-color: $primary !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+//grades page hide main section
+#page-grade-report-overview-index .cust-container.calendar-main-section{
+    display: none !important;
+}
+
+//Files page hide main section
+#page-user-files .cust-container.calendar-main-section{
+    display: none !important;
+}
+
+//Course Search page hide main section
+#page-course-search .cust-container.calendar-main-section{
+    display: none !important;
+}
+
+//global Search page hide main section
+#page-search-index .cust-container.calendar-main-section{
+    display: none !important;
+}
+
+//Content Bank page hide main section
+#page-contentbank .cust-container.calendar-main-section{
+    display: none !important;
+}
+
+//course avtivity name
+.text-muted.text-uppercase.small.line-height-3 {
+    color: white !important;
+}
+
+#page-navbar nav[aria-label="Navigation bar"] .breadcrumb li:last-child {
+    display: none !important;
+}
+.format-topics.pagelayout-incourse #page-content #region-main-box section#region-main h2 {
+    display: none !important;
+}
+.breadcrumb{
+    font-size: 12px !important;
+}

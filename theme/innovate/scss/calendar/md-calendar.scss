@@ -1,0 +1,24 @@
+@media (max-width:1177.59px){
+    
+    //calendar page
+    #page-calendar-view .cust-container .row.frp-mt-5.frp-mb-5{
+        // display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    #page-calendar-view .cust-container .row.frp-mt-5.frp-mb-5 .calendar-img-wrapper{
+        display: none;
+    }
+    .header.d-flex.flex-wrap.p-1.frp-calendar-cust-selector .view-selector{
+        width: 100%;
+    }
+    .frp-selector-dropdown{
+        width: 100% !important;
+        margin: 10px 0 !important;
+        // justify-content: space-around;
+    }
+
+    .frp-dropdown-btn, .frp-dropdown-btn:hover{
+        width: 100% !important;
+    }
+}

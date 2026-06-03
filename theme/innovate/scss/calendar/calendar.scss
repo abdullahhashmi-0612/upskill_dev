@@ -1,0 +1,81 @@
+#page-calendar-view .card{
+    border: none !important;
+}
+
+
+//calendar month header
+.calendarwrapper .calendarmonth th{
+    padding: 15px;
+    background-color: $primary;
+    color: white;
+    font-weight: 500;
+}
+
+.path-calendar .maincalendar .calendarmonth{
+    width: 100%;
+}
+
+.path-calendar .maincalendar .calendartable td{
+    padding: 32px 4px 4px 4px !important;
+    height: 6.5rem !important;
+}
+
+.block .minicalendar{
+    height: 250px;
+}
+.block .calendar_filters li{
+    margin-top: 20px;
+}
+// #page-calendar-view .block.block_fake:nth-child(2){
+//     display:none;
+// }
+
+.calendar-img-wrapper{
+    border-radius: 50%;
+    width: 400px;
+    height: 400px;
+}
+
+.frp-dn > #block-region-side-pre > .block_fake{
+    width: 80% !important;
+    margin: auto !important;
+}
+.frp-calendar-cust-selector{
+    background: $primary;
+    border-radius: 5px;
+    margin-bottom: 30px;
+    padding: 30px 30px !important;
+    position: relative;
+    overflow: visible!important;
+    height: auto;
+    width: 100%;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.frp-selector-dropdown{
+    // background: $secondary !important;
+    width: 300px !important;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    // color: white;
+    border-radius: 5px;
+}
+.frp-dropdown-btn, .frp-dropdown-btn:hover{
+      background: $secondary !important;
+      width: 200px !important;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      color: white;
+    //   border-radius: 5px;
+}
+
+//course calendar
+// @media (min-width: )
+.header-maxwidth {
+    max-width: 100% !important;
+}
