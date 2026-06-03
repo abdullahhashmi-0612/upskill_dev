@@ -2,7 +2,6 @@
 defined('MOODLE_INTERNAL') || die();
 
 use core_badges\badge;
-use context_course;
 
 class local_coursebadge_observer {
 
